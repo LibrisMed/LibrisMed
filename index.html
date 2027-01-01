@@ -1358,17 +1358,18 @@
     }
 
     /* =========================================================================
-       12. SECTION 07 — MEET THE FOUNDERS (DIGNIFIED APPROVED-ONLY LAYOUT)
+       12. SECTION 07 — MEET THE FOUNDERS (APPROVED INTRO + SIDE-BY-SIDE FOLIOS)
        ========================================================================= */
-    .founders-grid {
+    .founders-intro {
       display: grid;
-      grid-template-columns: 1.15fr 0.85fr;
-      gap: clamp(32px, 5vw, 68px);
+      grid-template-columns: 1.25fr 0.75fr;
+      gap: clamp(28px, 4.5vw, 60px);
       align-items: center;
+      margin-bottom: clamp(40px, 5vw, 60px);
     }
     .founders-copy h2 {
       color: var(--oxblood);
-      margin-bottom: 22px;
+      margin-bottom: 20px;
     }
     .founders-copy p {
       font-size: 19px;
@@ -1381,19 +1382,19 @@
 
     .founders-crest-card {
       background: var(--parchment-card);
-      padding: clamp(28px, 3.5vw, 40px);
+      padding: clamp(24px, 3vw, 34px);
       box-shadow: var(--shadow-paper);
       text-align: center;
     }
     .founders-seal-wrap {
-      width: 112px;
-      height: 112px;
-      margin: 0 auto 20px;
+      width: 88px;
+      height: 88px;
+      margin: 0 auto 14px;
       border-radius: 50%;
       overflow: hidden;
       border: 1.5px solid var(--brass);
       background: var(--oxblood-deep);
-      box-shadow: 0 12px 26px rgba(38, 5, 7, 0.28);
+      box-shadow: 0 10px 22px rgba(38, 5, 7, 0.25);
       display: flex;
       align-items: center;
       justify-content: center;
@@ -1405,23 +1406,23 @@
     }
     .founders-crest-title {
       font-family: var(--font-display);
-      font-size: 28px;
+      font-size: 26px;
       font-weight: 600;
       color: var(--oxblood);
-      margin-bottom: 14px;
+      margin-bottom: 12px;
     }
     .founders-pillars {
       list-style: none;
       margin: 0;
-      padding: 16px 0 0;
+      padding: 14px 0 0;
       border-top: 1px solid rgba(184, 150, 82, 0.45);
       display: flex;
       flex-direction: column;
-      gap: 10px;
+      gap: 8px;
       text-align: left;
     }
     .founders-pillars li {
-      font-size: 17px;
+      font-size: 16.5px;
       color: var(--ink-soft);
       display: flex;
       align-items: baseline;
@@ -1432,6 +1433,147 @@
       color: var(--wax);
       font-size: 14px;
       flex-shrink: 0;
+    }
+
+    .founders-folios {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: clamp(24px, 3.5vw, 40px);
+      align-items: stretch;
+    }
+    .founder-folio {
+      background: linear-gradient(155deg, var(--oxblood) 0%, var(--oxblood-deep) 100%);
+      color: var(--ivory-soft);
+      padding: clamp(30px, 3.8vw, 44px) clamp(24px, 3.2vw, 38px);
+      box-shadow: var(--shadow-velvet);
+      display: flex;
+      flex-direction: column;
+    }
+    .founder-header {
+      text-align: center;
+      margin-bottom: 24px;
+    }
+    .founder-eyebrow {
+      font-family: var(--font-body);
+      font-size: 15px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--gold-on-dark);
+      margin-bottom: 8px;
+    }
+    .founder-name {
+      font-family: var(--font-display);
+      font-size: clamp(32px, 3.2vw, 40px);
+      font-weight: 600;
+      font-style: italic;
+      line-height: 1.12;
+      color: var(--ivory);
+      margin: 0;
+    }
+    .founder-rule {
+      width: 112px;
+      margin: 14px auto 12px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      color: var(--brass-light);
+      font-size: 12px;
+    }
+    .founder-rule::before,
+    .founder-rule::after {
+      content: '';
+      height: 1px;
+      flex: 1;
+      background: rgba(209, 180, 116, 0.52);
+    }
+    .founder-role {
+      font-family: var(--font-body);
+      font-size: 16px;
+      letter-spacing: 0.08em;
+      font-variant-caps: all-small-caps;
+      color: var(--gold-on-dark);
+      margin: 0;
+    }
+
+    .founder-portrait-mat {
+      width: min(252px, 100%);
+      aspect-ratio: 4 / 5;
+      margin: 0 auto 28px;
+      padding: 10px;
+      background: var(--forest-deep);
+      border: 1px solid rgba(209, 180, 116, 0.58);
+      box-shadow: 0 14px 32px rgba(0, 0, 0, 0.42);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .founder-portrait-pic {
+      display: block;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      border: 1px solid rgba(209, 180, 116, 0.3);
+    }
+    .founder-portrait-pic img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 18%;
+      display: block;
+    }
+    .founder-monogram {
+      display: none;
+      width: 100%;
+      height: 100%;
+      align-items: center;
+      justify-content: center;
+      background: radial-gradient(circle at 50% 42%, var(--forest) 0%, var(--forest-deep) 100%);
+      border: 1px solid rgba(209, 180, 116, 0.38);
+      font-family: var(--font-display);
+      font-size: 64px;
+      font-style: italic;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      color: var(--gold-on-dark);
+    }
+    .founder-portrait-mat.is-missing .founder-portrait-pic {
+      display: none;
+    }
+    .founder-portrait-mat.is-missing .founder-monogram {
+      display: flex;
+    }
+
+    .founder-bio {
+      display: flex;
+      flex-direction: column;
+      gap: 15px;
+      margin-bottom: 24px;
+    }
+    .founder-bio p {
+      font-family: var(--font-body);
+      font-size: 17.5px;
+      line-height: 1.66;
+      color: var(--ivory-soft);
+      margin: 0;
+    }
+    .founder-signature {
+      margin-top: auto;
+      padding-top: 14px;
+      border-top: 1px solid rgba(209, 180, 116, 0.25);
+      text-align: right;
+      font-family: var(--font-display);
+      font-size: 30px;
+      font-style: italic;
+      font-weight: 500;
+      line-height: 1;
+      color: var(--gold-on-dark);
+    }
+
+    @media (max-width: 900px) {
+      .founders-intro,
+      .founders-folios {
+        grid-template-columns: 1fr;
+      }
     }
 
     /* =========================================================================
@@ -1685,7 +1827,7 @@
       .atlas-tab[aria-selected="true"] {
         border-color: var(--brass-light);
       }
-      .founders-grid,
+      .founders-intro,
       .contact-grid {
         grid-template-columns: 1fr;
         gap: 36px;
@@ -2357,35 +2499,103 @@
          SECTION 07 — MEET THE FOUNDERS (WARM PARCHMENT)
          ======================================================================= -->
     <section id="founders" class="section surface-parchment-warm" style="border-top:1px solid rgba(184,150,82,0.4);">
-      <div class="container founders-grid">
-        <div class="founders-copy reveal">
-          <div class="eyebrow">07 &middot; Meet the founders</div>
-          <h2>Built around a shared interest in research and education.</h2>
-          <p>
-            LibrisMed was founded by two medical students with an interest in research and scientific communication.
-          </p>
-          <p>
-            Our approach is peer-to-peer: making practical scientific communication education more accessible to medical students navigating research, abstracts and scientific presentations.
-          </p>
-          <p>
-            One of the co-founders will initially lead and deliver the educational services, including abstract reviews, individual guidance and congress-related educational support.
-          </p>
+      <div class="container">
+        <div class="founders-intro">
+          <div class="founders-copy reveal">
+            <div class="eyebrow">07 &middot; Meet the founders</div>
+            <h2>Built around a shared interest in research and education.</h2>
+            <p>
+              LibrisMed was founded by two medical students with an interest in research and scientific communication.
+            </p>
+            <p>
+              Our approach is peer-to-peer: making practical scientific communication education more accessible to medical students navigating research, abstracts and scientific presentations.
+            </p>
+            <p>
+              One of the co-founders will initially lead and deliver the educational services, including abstract reviews, individual guidance and congress-related educational support.
+            </p>
+          </div>
+
+          <aside class="founders-crest-card brass-frame reveal" aria-label="LibrisMed peer-to-peer principles">
+            <div class="founders-seal-wrap">
+              <picture>
+                <source srcset="assets/librismed-rose-seal-original.webp" type="image/webp" />
+                <img src="assets/librismed-rose-seal-original.png" alt="Original LibrisMed embossed rose wax seal" width="88" height="88" />
+              </picture>
+            </div>
+            <div class="founders-crest-title">Peer-to-Peer Initiative</div>
+            <ul class="founders-pillars">
+              <li>Founded by two medical students focused on scientific communication.</li>
+              <li>Practical guidance built for abstracts, presentations, posters and congress preparation.</li>
+              <li>Direct, approachable educational support grounded in clarity and structure.</li>
+            </ul>
+          </aside>
         </div>
 
-        <aside class="founders-crest-card brass-frame reveal" aria-label="LibrisMed peer-to-peer principles">
-          <div class="founders-seal-wrap">
-            <picture>
-              <source srcset="assets/librismed-rose-seal-original.webp" type="image/webp" />
-              <img src="assets/librismed-rose-seal-original.png" alt="Original LibrisMed embossed rose wax seal" width="112" height="112" />
-            </picture>
-          </div>
-          <div class="founders-crest-title">Peer-to-Peer Initiative</div>
-          <ul class="founders-pillars">
-            <li>Founded by two medical students focused on scientific communication.</li>
-            <li>Practical guidance built for abstracts, presentations, posters and congress preparation.</li>
-            <li>Direct, approachable educational support grounded in clarity and structure.</li>
-          </ul>
-        </aside>
+        <div class="founders-folios">
+          <!-- Raluca — Romanian verbatim card -->
+          <article class="founder-folio brass-frame reveal" lang="ro" aria-labelledby="founder-raluca-name">
+            <header class="founder-header">
+              <div class="founder-eyebrow">Co-fondatoare</div>
+              <h3 class="founder-name" id="founder-raluca-name">Stan Raluca-Elena</h3>
+              <div class="founder-rule" aria-hidden="true">&#10022;</div>
+              <p class="founder-role">Studentă la Medicină</p>
+            </header>
+
+            <div class="founder-portrait-mat">
+              <picture class="founder-portrait-pic">
+                <source srcset="assets/founder-raluca.webp" type="image/webp" />
+                <img src="assets/founder-raluca.jpg" alt="Portret Stan Raluca-Elena" width="438" height="548" loading="lazy" />
+              </picture>
+              <div class="founder-monogram" aria-hidden="true">RE</div>
+            </div>
+
+            <div class="founder-bio">
+              <p>
+                Studentă în anul trei, atrasă de partea de radiologie. Din cinema și fotografie am păstrat un simț pentru nuanțe și răbdarea de a lucra până când detaliile capătă sens.
+              </p>
+              <p>
+                Îmi place să mă gândesc la vechile ateliere de pictură, unde nu erai pe cont propriu, ci învățai aproape de cineva atent să șlefuiască fiecare amănunt. De acolo vine dorința de a construi un loc în care rigoarea și estetica să meargă împreună, astfel încât să îți fie cu adevărat drag să te ocupi de un proiect.
+              </p>
+              <p>
+                Participarea la congresele internaționale, mai ales în Barcelona, mi-a confirmat cât de frumoasă devine știința când o duci dincolo de birou. La LibrisMed vin cu timp și grijă pentru text și structură, până când ideea ta își găsește forma potrivită.
+              </p>
+            </div>
+
+            <div class="founder-signature" aria-label="Semnătură: Raluca">Raluca</div>
+          </article>
+
+          <!-- Hamza — English card -->
+          <article class="founder-folio brass-frame reveal" lang="en" aria-labelledby="founder-hamza-name">
+            <header class="founder-header">
+              <div class="founder-eyebrow">Co-founder</div>
+              <h3 class="founder-name" id="founder-hamza-name">Hamza Ahmed</h3>
+              <div class="founder-rule" aria-hidden="true">&#10022;</div>
+              <p class="founder-role">Medical Student</p>
+            </header>
+
+            <div class="founder-portrait-mat">
+              <picture class="founder-portrait-pic">
+                <source srcset="assets/founder-hamza.webp" type="image/webp" />
+                <img src="assets/founder-hamza.jpg" alt="Portrait of Hamza Ahmed" width="520" height="663" loading="lazy" />
+              </picture>
+              <div class="founder-monogram" aria-hidden="true">HA</div>
+            </div>
+
+            <div class="founder-bio">
+              <p>
+                Sixth-year medical student drawn to neurosurgery, with a love for travel and photography.
+              </p>
+              <p>
+                One of my favorite parts of research is where it can take you. Much like traveling to places such as Florence, international congresses bring the chance to explore new cities, meet colleagues from different cultures, and experience medicine beyond the classroom.
+              </p>
+              <p>
+                Alongside helping build the LibrisMed website, I bring an eye for visual aesthetics and presentation design, making sure your work looks as thoughtful as the science behind it.
+              </p>
+            </div>
+
+            <div class="founder-signature" aria-label="Signature: Hamza">Hamza</div>
+          </article>
+        </div>
       </div>
     </section>
 
@@ -2858,6 +3068,15 @@
       } else {
         document.querySelectorAll('.reveal, .draw-line').forEach(el => el.classList.add('is-visible'));
       }
+
+      /* Founder portrait graceful monogram fallback */
+      document.querySelectorAll('.founder-portrait-mat').forEach(mat => {
+        const img = mat.querySelector('img');
+        if (!img) return;
+        const markMissing = () => mat.classList.add('is-missing');
+        img.addEventListener('error', markMissing, { once: true });
+        if (img.complete && img.naturalWidth === 0) markMissing();
+      });
     })();
   </script>
 </body>
