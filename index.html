@@ -95,6 +95,8 @@
       background-color: var(--parchment);
       overflow-x: hidden;
       -webkit-font-smoothing: antialiased;
+      font-variant-numeric: oldstyle-nums proportional-nums;
+      font-feature-settings: "onum" 1, "pnum" 1, "lnum" 0;
     }
 
     img, svg {
@@ -208,6 +210,8 @@
       font-weight: 600;
       line-height: 1.08;
       margin: 0;
+      font-variant-numeric: lining-nums tabular-nums;
+      font-feature-settings: "lnum" 1, "tnum" 1, "onum" 0;
     }
 
     h1 {
@@ -241,9 +245,10 @@
       font-family: var(--font-body);
       font-size: 15px;
       font-weight: 600;
-      font-variant: small-caps;
+      font-variant-caps: small-caps;
+      font-variant-numeric: lining-nums tabular-nums;
+      font-feature-settings: "lnum" 1, "tnum" 1, "onum" 0;
       letter-spacing: 0.14em;
-      text-transform: lowercase;
       line-height: 1.35;
       color: var(--bronze-text);
       margin-bottom: 14px;
@@ -337,31 +342,60 @@
     }
 
     /* =========================================================================
-       4. TACTILE WAX-RED & SCHOLARLY BUTTON SYSTEM (MIN 15.5px / 48px HEIGHT)
+       4. REFINED BOOKBINDER'S SATIN BUTTON SYSTEM (SINGLE BRASS HAIRLINE)
        ========================================================================= */
     .btn {
       position: relative;
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      gap: 10px;
-      min-height: 48px;
-      padding: 12px 28px;
-      border-radius: 999px;
+      gap: 9px;
+      min-height: 46px;
+      padding: 11px 24px;
+      border-radius: 3px;
       font-family: var(--font-body);
       font-size: 16px;
       font-weight: 600;
-      letter-spacing: 0.04em;
+      letter-spacing: 0.045em;
       text-decoration: none;
-      line-height: 1.25;
-      transition: transform 0.24s var(--ease-ink), box-shadow 0.24s var(--ease-ink), background-color 0.24s ease, border-color 0.24s ease, color 0.24s ease;
+      line-height: 1.2;
+      white-space: nowrap;
+      font-variant-numeric: lining-nums tabular-nums;
+      font-feature-settings: "lnum" 1, "tnum" 1, "onum" 0;
+      transition: transform 0.22s var(--ease-ink), box-shadow 0.22s var(--ease-ink), background-color 0.22s ease, border-color 0.22s ease, color 0.22s ease;
+    }
+    .btn > * {
+      position: relative;
+      z-index: 2;
+    }
+    .btn-rose-icon {
+      width: 17px;
+      height: 17px;
+      flex-shrink: 0;
+      transition: transform 0.26s var(--ease-ink);
+    }
+    .btn:hover .btn-rose-icon {
+      transform: scale(1.06) rotate(-4deg);
+    }
+    .btn-arrow {
+      display: inline-block;
+      line-height: 1;
+      font-size: 0.96em;
+      transition: transform 0.22s var(--ease-ink);
+    }
+    .btn:hover .btn-arrow--diag {
+      transform: translate(2px, -2px);
+    }
+    .btn:hover .btn-arrow--right {
+      transform: translateX(3px);
     }
 
+    /* Primary satin-wax button — calm vertical tone, single fine brass border */
     .btn-wax {
-      background: linear-gradient(155deg, var(--wax-hover) 0%, var(--wax) 48%, #681D12 100%);
+      background: linear-gradient(180deg, #9A3424 0%, var(--wax) 54%, #6D1F14 100%);
       color: var(--ivory);
-      border: 1px solid rgba(209, 180, 116, 0.55);
-      box-shadow: var(--shadow-wax);
+      border: 1px solid rgba(209, 180, 116, 0.58);
+      box-shadow: 0 4px 12px rgba(20, 3, 4, 0.30), inset 0 1px 0 rgba(255, 232, 204, 0.22);
       overflow: hidden;
     }
     .btn-wax::before {
@@ -369,77 +403,104 @@
       position: absolute;
       top: 0;
       left: -120%;
-      width: 68%;
+      width: 58%;
       height: 100%;
-      background: linear-gradient(105deg, transparent 20%, rgba(255, 232, 194, 0.30) 50%, transparent 80%);
+      background: linear-gradient(105deg, transparent 22%, rgba(255, 236, 204, 0.16) 50%, transparent 78%);
       transform: skewX(-18deg);
       transition: left 0.6s var(--ease-ink);
       pointer-events: none;
+      z-index: 1;
+    }
+    .btn-wax .btn-rose-icon {
+      color: var(--gold-on-dark);
     }
     .btn-wax:hover {
-      transform: translateY(-2px);
-      background: linear-gradient(155deg, #B53E2B 0%, #993121 48%, #732216 100%);
-      box-shadow: 0 10px 24px rgba(38, 5, 7, 0.48), inset 0 2px 4px rgba(255, 224, 190, 0.36);
+      transform: translateY(-1.5px);
+      background: linear-gradient(180deg, #A73B29 0%, #943021 54%, #752216 100%);
+      border-color: var(--brass-light);
+      box-shadow: 0 7px 18px rgba(20, 3, 4, 0.36), inset 0 1px 0 rgba(255, 238, 214, 0.28);
     }
     .btn-wax:hover::before {
       left: 150%;
     }
     .btn-wax:active {
-      transform: translateY(1px) scale(0.985);
+      transform: translateY(0.5px);
       background: var(--wax-pressed);
-      box-shadow: 0 2px 6px rgba(38, 5, 7, 0.55), inset 0 3px 8px rgba(30, 5, 3, 0.7);
+      box-shadow: 0 1px 4px rgba(20, 3, 4, 0.45), inset 0 2px 5px rgba(20, 4, 2, 0.55);
     }
 
+    /* Featured-card warm parchment button */
     .btn-parchment {
-      background: var(--parchment);
+      background: linear-gradient(180deg, #F6ECDA 0%, var(--parchment) 100%);
       color: var(--oxblood-deep);
-      border: 1px solid var(--brass-light);
-      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.28);
+      border: 1px solid var(--brass);
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.24), inset 0 1px 0 rgba(255, 255, 255, 0.55);
+    }
+    .btn-parchment .btn-rose-icon {
+      color: var(--wax);
     }
     .btn-parchment:hover {
-      background: var(--ivory);
+      background: linear-gradient(180deg, #FAF3E6 0%, #F4E8D4 100%);
       color: var(--oxblood-deep);
-      transform: translateY(-2px);
+      border-color: var(--ivory);
+      box-shadow: 0 7px 18px rgba(0, 0, 0, 0.30), inset 0 1px 0 rgba(255, 255, 255, 0.72);
+      transform: translateY(-1.5px);
+    }
+    .btn-parchment:active {
+      transform: translateY(0.5px);
     }
 
+    /* Secondary outline on light parchment */
     .btn-outline {
       background: transparent;
-      color: var(--ink);
+      color: var(--oxblood);
       border: 1px solid var(--brass-dark);
     }
     .btn-outline:hover {
       background: var(--oxblood);
       color: var(--ivory);
       border-color: var(--oxblood);
-      transform: translateY(-2px);
+      box-shadow: 0 6px 14px rgba(38, 5, 7, 0.22);
+      transform: translateY(-1.5px);
     }
 
+    /* Secondary outline on dark velvet (also used for active WhatsApp & Email) */
     .btn-outline-light {
       background: transparent;
       color: var(--ivory);
-      border: 1px solid rgba(209, 180, 116, 0.72);
+      border: 1px solid rgba(209, 180, 116, 0.62);
+    }
+    .btn-outline-light .btn-rose-icon {
+      color: var(--gold-on-dark);
     }
     .btn-outline-light:hover {
       background: rgba(209, 180, 116, 0.14);
-      border-color: var(--ivory);
       color: var(--ivory);
-      transform: translateY(-2px);
+      border-color: var(--ivory);
+      box-shadow: 0 6px 14px rgba(0, 0, 0, 0.24);
+      transform: translateY(-1.5px);
+    }
+    .btn-outline-light:active {
+      transform: translateY(0.5px);
     }
 
+    /* Quiet unavailable / coming-soon state */
     .btn-disabled,
     .btn[aria-disabled="true"] {
-      background: rgba(35, 26, 19, 0.08);
+      background: rgba(35, 26, 19, 0.03);
       color: var(--ink-soft);
-      border: 1px dashed var(--brass-dark);
+      border: 1px dashed rgba(122, 92, 41, 0.44);
       box-shadow: none;
+      opacity: 0.78;
       cursor: default;
       pointer-events: none;
     }
     .surface-forest .btn[aria-disabled="true"],
     .surface-oxblood .btn[aria-disabled="true"] {
-      background: rgba(242, 231, 211, 0.08);
+      background: rgba(242, 231, 211, 0.03);
       color: var(--ivory-soft);
-      border: 1px dashed rgba(209, 180, 116, 0.55);
+      border: 1px dashed rgba(209, 180, 116, 0.42);
+      opacity: 0.78;
     }
 
     /* =========================================================================
@@ -479,13 +540,15 @@
       flex-shrink: 0;
     }
     .brand-seal {
-      width: 38px;
-      height: 38px;
+      width: 48px;
+      height: 48px;
       border-radius: 50%;
-      overflow: hidden;
+      overflow: visible;
       flex-shrink: 0;
-      border: 1px solid rgba(209, 180, 116, 0.45);
-      background: var(--oxblood-deep);
+      border: 0;
+      background: radial-gradient(circle, rgba(242, 226, 196, 0.34) 0%, rgba(209, 180, 116, 0.14) 50%, transparent 72%);
+      padding: 0;
+      box-shadow: none;
       display: flex;
       align-items: center;
       justify-content: center;
@@ -493,7 +556,8 @@
     .brand-seal img {
       width: 100%;
       height: 100%;
-      object-fit: cover;
+      object-fit: contain;
+      filter: brightness(1.18) contrast(1.06) drop-shadow(0 2px 5px rgba(0, 0, 0, 0.55));
     }
 
     .wordmark {
@@ -545,8 +609,8 @@
       width: 100%;
     }
     .nav-links .nav-cta {
-      min-height: 42px;
-      padding: 8px 20px;
+      min-height: 40px;
+      padding: 8px 18px;
       font-size: 15px;
       margin-left: 4px;
     }
@@ -557,7 +621,7 @@
       gap: 8px;
       min-height: 44px;
       padding: 8px 16px;
-      border-radius: 999px;
+      border-radius: 3px;
       border: 1px solid rgba(209, 180, 116, 0.58);
       color: var(--ivory);
       font-size: 15px;
@@ -806,7 +870,9 @@
       font-family: var(--font-body);
       font-size: 15px;
       font-weight: 600;
-      font-variant: small-caps;
+      font-variant-caps: small-caps;
+      font-variant-numeric: lining-nums tabular-nums;
+      font-feature-settings: "lnum" 1, "tnum" 1, "onum" 0;
       letter-spacing: 0.12em;
       color: var(--gold-on-dark);
       margin-bottom: 16px;
@@ -858,6 +924,8 @@
       margin: 0;
       font-size: 17px;
       color: var(--ink-soft);
+      font-variant-numeric: lining-nums;
+      font-feature-settings: "lnum" 1, "onum" 0;
     }
     .spots-badge {
       display: inline-flex;
@@ -876,11 +944,15 @@
       font-size: 28px;
       line-height: 1.1;
       color: var(--gold-on-dark);
+      font-variant-numeric: lining-nums tabular-nums;
+      font-feature-settings: "lnum" 1, "tnum" 1, "onum" 0;
     }
     .spots-badge span {
       font-size: 15px;
       color: var(--ivory-soft);
       margin-top: 2px;
+      font-variant-numeric: lining-nums;
+      font-feature-settings: "lnum" 1, "onum" 0;
     }
 
     .offer-grid {
@@ -912,8 +984,10 @@
     .offer-letter {
       font-size: 15px;
       font-weight: 600;
-      font-variant: small-caps;
-      letter-spacing: 0.14em;
+      font-variant-caps: small-caps;
+      font-variant-numeric: lining-nums tabular-nums;
+      font-feature-settings: "lnum" 1, "tnum" 1, "onum" 0;
+      letter-spacing: 0.11em;
       color: var(--bronze-text);
       margin-bottom: 10px;
     }
@@ -934,8 +1008,9 @@
       display: flex;
       flex-wrap: wrap;
       align-items: baseline;
+      align-content: flex-start;
       gap: 10px 14px;
-      padding-bottom: 16px;
+      padding-bottom: 18px;
       margin-bottom: 18px;
       border-bottom: 1px solid rgba(184, 150, 82, 0.45);
     }
@@ -944,7 +1019,10 @@
       font-size: 42px;
       font-weight: 600;
       line-height: 1;
+      white-space: nowrap;
       color: var(--wax);
+      font-variant-numeric: lining-nums tabular-nums;
+      font-feature-settings: "lnum" 1, "tnum" 1, "onum" 0;
     }
     .offer-card--featured .offer-price-main {
       color: var(--gold-on-dark);
@@ -952,21 +1030,74 @@
     .offer-price-regular {
       font-family: var(--font-display);
       font-size: 24px;
+      white-space: nowrap;
       color: var(--ink-soft);
       text-decoration: line-through;
+      font-variant-numeric: lining-nums tabular-nums;
+      font-feature-settings: "lnum" 1, "tnum" 1, "onum" 0;
     }
     .offer-card--featured .offer-price-regular {
       color: var(--ivory-soft);
       opacity: 0.82;
+    }
+    .offer-discount-badge {
+      display: inline-flex;
+      align-items: center;
+      padding: 4px 10px;
+      border-radius: 3px;
+      font-family: var(--font-body);
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      line-height: 1.1;
+      white-space: nowrap;
+      align-self: center;
+      background: var(--wax);
+      color: var(--ivory);
+      border: 1px solid rgba(209, 180, 116, 0.45);
+      font-variant-numeric: lining-nums tabular-nums;
+      font-feature-settings: "lnum" 1, "tnum" 1, "onum" 0;
+    }
+    .offer-card--featured .offer-discount-badge {
+      background: var(--gold-on-dark);
+      color: var(--oxblood-deep);
+      border-color: rgba(242, 231, 211, 0.55);
     }
     .offer-price-caption {
       flex-basis: 100%;
       font-size: 15px;
       font-style: italic;
       color: var(--ink-soft);
+      font-variant-numeric: lining-nums tabular-nums;
+      font-feature-settings: "lnum" 1, "tnum" 1, "onum" 0;
     }
     .offer-card--featured .offer-price-caption {
       color: var(--ivory-soft);
+    }
+    .offer-price-caption--pilot {
+      font-style: normal;
+      font-size: 15.5px;
+      font-weight: 500;
+      line-height: 1.45;
+      color: var(--oxblood-deep);
+      background: rgba(140, 45, 30, 0.09);
+      border-left: 3px solid var(--wax);
+      border-radius: 0 4px 4px 0;
+      padding: 8px 13px;
+      margin-top: 4px;
+    }
+    .offer-price-caption--pilot strong {
+      font-weight: 700;
+      color: var(--wax);
+    }
+    .offer-card--featured .offer-price-caption--pilot {
+      color: var(--ivory);
+      background: rgba(226, 198, 134, 0.14);
+      border-left-color: var(--gold-on-dark);
+    }
+    .offer-card--featured .offer-price-caption--pilot strong {
+      color: var(--gold-on-dark);
     }
 
     .offer-summary {
@@ -1050,11 +1181,46 @@
       border-top-color: rgba(209, 180, 116, 0.35);
     }
 
+    .offer-body {
+      display: flex;
+      flex-direction: column;
+    }
     .offer-cta-wrap {
       display: flex;
       flex-wrap: wrap;
       align-items: center;
       gap: 14px;
+    }
+
+    /* Desktop 2x2 offer alignment: align eyebrows, titles, prices, dividers, bodies, notes & CTAs across pairs */
+    @media (min-width: 1081px) {
+      @supports (grid-template-rows: subgrid) {
+        .offer-card {
+          display: grid;
+          grid-template-rows: subgrid;
+          grid-row: span 7;
+          row-gap: 0;
+          align-content: stretch;
+        }
+        .offer-card .offer-letter,
+        .offer-card h3,
+        .offer-card .offer-summary,
+        .offer-card .offer-body {
+          align-self: start;
+        }
+        .offer-card .offer-pricing {
+          align-self: stretch;
+          align-content: flex-start;
+        }
+        .offer-card .offer-note {
+          align-self: stretch;
+          margin-top: 0;
+          padding-top: 16px;
+        }
+        .offer-card .offer-cta-wrap {
+          align-self: end;
+        }
+      }
     }
 
     /* 5-Step Enquiry & Booking Process */
@@ -1095,6 +1261,8 @@
       color: var(--wax);
       line-height: 1;
       margin-bottom: 8px;
+      font-variant-numeric: lining-nums tabular-nums;
+      font-feature-settings: "lnum" 1, "tnum" 1, "onum" 0;
     }
     .booking-steps strong {
       display: block;
@@ -1136,7 +1304,9 @@
     .atlas-nav-label {
       font-size: 15px;
       font-weight: 600;
-      font-variant: small-caps;
+      font-variant-caps: small-caps;
+      font-variant-numeric: lining-nums tabular-nums;
+      font-feature-settings: "lnum" 1, "tnum" 1, "onum" 0;
       letter-spacing: 0.14em;
       color: var(--gold-on-dark);
       margin-bottom: 14px;
@@ -1179,6 +1349,8 @@
       font-weight: 600;
       color: var(--gold-on-dark);
       min-width: 24px;
+      font-variant-numeric: lining-nums tabular-nums;
+      font-feature-settings: "lnum" 1, "tnum" 1, "onum" 0;
     }
     .atlas-tab-name {
       font-family: var(--font-display);
@@ -1195,7 +1367,9 @@
     .atlas-panel-eyebrow {
       font-size: 15px;
       font-weight: 600;
-      font-variant: small-caps;
+      font-variant-caps: small-caps;
+      font-variant-numeric: lining-nums tabular-nums;
+      font-feature-settings: "lnum" 1, "tnum" 1, "onum" 0;
       letter-spacing: 0.14em;
       color: var(--gold-on-dark);
       margin-bottom: 10px;
@@ -1222,7 +1396,9 @@
       display: block;
       font-size: 14.5px;
       font-weight: 600;
-      font-variant: small-caps;
+      font-variant-caps: small-caps;
+      font-variant-numeric: lining-nums tabular-nums;
+      font-feature-settings: "lnum" 1, "tnum" 1, "onum" 0;
       letter-spacing: 0.12em;
       color: var(--bronze-text);
       margin-bottom: 8px;
@@ -1253,14 +1429,16 @@
       gap: 10px;
     }
     .atlas-step-btn {
-      min-height: 44px;
+      min-height: 42px;
       padding: 8px 18px;
-      border-radius: 999px;
-      border: 1px solid rgba(209, 180, 116, 0.55);
+      border-radius: 3px;
+      border: 1px solid rgba(209, 180, 116, 0.58);
+      background: rgba(242, 231, 211, 0.04);
       color: var(--ivory);
       font-size: 15px;
-      font-weight: 500;
-      transition: background-color 0.2s ease, border-color 0.2s ease;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      transition: background-color 0.2s ease, border-color 0.2s ease, transform 0.2s var(--ease-ink);
     }
     .atlas-step-btn:hover {
       background: rgba(209, 180, 116, 0.16);
@@ -1341,7 +1519,9 @@
     .approach-step-label {
       font-size: 14.5px;
       font-weight: 600;
-      font-variant: small-caps;
+      font-variant-caps: small-caps;
+      font-variant-numeric: lining-nums tabular-nums;
+      font-feature-settings: "lnum" 1, "tnum" 1, "onum" 0;
       letter-spacing: 0.14em;
       color: var(--bronze-text);
       margin-bottom: 6px;
@@ -1387,14 +1567,14 @@
       text-align: center;
     }
     .founders-seal-wrap {
-      width: 88px;
-      height: 88px;
+      width: 104px;
+      height: 104px;
       margin: 0 auto 14px;
-      border-radius: 50%;
-      overflow: hidden;
-      border: 1.5px solid var(--brass);
-      background: var(--oxblood-deep);
-      box-shadow: 0 10px 22px rgba(38, 5, 7, 0.25);
+      border-radius: 0;
+      overflow: visible;
+      border: 0;
+      background: transparent;
+      box-shadow: none;
       display: flex;
       align-items: center;
       justify-content: center;
@@ -1402,7 +1582,8 @@
     .founders-seal-wrap img {
       width: 100%;
       height: 100%;
-      object-fit: cover;
+      object-fit: contain;
+      filter: drop-shadow(0 8px 14px rgba(38, 5, 7, 0.26));
     }
     .founders-crest-title {
       font-family: var(--font-display);
@@ -1577,7 +1758,7 @@
     }
 
     /* =========================================================================
-       13. SECTION 09 — FAQ (ACCESSIBLE ACCORDION)
+       13. SECTION 08 — FAQ (ACCESSIBLE ACCORDION)
        ========================================================================= */
     .faq-list {
       border-top: 1px solid var(--brass);
@@ -1646,9 +1827,13 @@
       color: var(--ink-soft);
       font-size: 18px;
     }
+    .faq-panel strong {
+      font-variant-numeric: lining-nums tabular-nums;
+      font-feature-settings: "lnum" 1, "tnum" 1, "onum" 0;
+    }
 
     /* =========================================================================
-       14. SECTION 10 — CONTACT (FOREST VELVET, WHATSAPP + EMAIL + GOOGLE FORM)
+       14. SECTION 09 — CONTACT (FOREST VELVET, WHATSAPP + EMAIL + GOOGLE FORM)
        ========================================================================= */
     .contact-grid {
       display: grid;
@@ -1674,7 +1859,9 @@
     .contact-panel-label {
       font-size: 15px;
       font-weight: 600;
-      font-variant: small-caps;
+      font-variant-caps: small-caps;
+      font-variant-numeric: lining-nums tabular-nums;
+      font-feature-settings: "lnum" 1, "tnum" 1, "onum" 0;
       letter-spacing: 0.14em;
       color: var(--gold-on-dark);
       margin-bottom: 16px;
@@ -1698,7 +1885,7 @@
     }
 
     /* =========================================================================
-       15. SECTION 11 — MATTE OBSIDIAN FOOTER
+       15. SITE FOOTER — MATTE OBSIDIAN
        ========================================================================= */
     .site-footer {
       background-color: var(--obsidian);
@@ -1723,19 +1910,29 @@
       gap: 14px;
       margin-bottom: 14px;
     }
+    .footer-brand-row .wordmark {
+      font-size: 25px;
+      letter-spacing: -0.015em;
+    }
     .footer-seal {
-      width: 48px;
-      height: 48px;
-      border-radius: 50%;
-      overflow: hidden;
-      border: 1px solid rgba(209, 180, 116, 0.5);
-      background: var(--oxblood-deep);
+      width: 72px;
+      height: 72px;
+      border-radius: 0;
+      overflow: visible;
+      border: 0;
+      background: transparent;
+      padding: 0;
+      box-shadow: none;
+      display: flex;
+      align-items: center;
+      justify-content: center;
       flex-shrink: 0;
     }
     .footer-seal img {
       width: 100%;
       height: 100%;
-      object-fit: cover;
+      object-fit: contain;
+      filter: brightness(1.20) contrast(1.07) drop-shadow(0 2px 6px rgba(0, 0, 0, 0.65)) drop-shadow(0 0 12px rgba(209, 180, 116, 0.16));
     }
     .footer-desc {
       font-size: 16px;
@@ -1890,8 +2087,12 @@
       }
       .hero-actions .btn,
       .contact-actions .btn,
-      .offer-cta-wrap .btn {
+      .offer-cta-wrap .btn,
+      .booking-header .btn,
+      .contact-panel .btn {
         width: 100%;
+        white-space: normal;
+        text-align: center;
       }
       .atlas-tablist {
         grid-template-columns: 1fr;
@@ -1927,6 +2128,18 @@
   <!-- Shared Ornamental Botanical SVG Definitions -->
   <svg width="0" height="0" style="position:absolute;pointer-events:none;" aria-hidden="true">
     <defs>
+      <symbol id="icon-rose" viewBox="0 0 24 24">
+        <g fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M12 16.4c-3.9 0-6.7-2.6-6.7-6.1 0-2.5 1.5-4.4 3.5-5.1" />
+          <path d="M12 16.4c3.9 0 6.7-2.6 6.7-6.1 0-2.5-1.5-4.4-3.5-5.1" />
+          <path d="M8.1 5.8c.9-1.8 2.4-2.8 3.9-2.8s3 1 3.9 2.8" />
+          <path d="M8.6 10.6c0 2.1 1.5 3.6 3.4 3.6s3.4-1.5 3.4-3.6c0-1.9-1.3-3.4-3.4-3.4" />
+          <path d="M12 7.2c-1.4 0-2.4 1-2.4 2.3 0 1.2.9 2.1 2.1 2.1 1.1 0 1.8-.7 1.8-1.6 0-.8-.6-1.3-1.4-1.3-.7 0-1.1.5-1.1 1" />
+          <path d="M12 16.4V21" />
+          <path d="M12 18.8c-2.2-.1-3.9-.9-4.9-2.3 2-.1 3.7.7 4.9 2.3Z" />
+          <path d="M12 18.8c2.2-.1 3.9-.9 4.9-2.3-2-.1-3.7.7-4.9 2.3Z" />
+        </g>
+      </symbol>
       <symbol id="botanical-sprig" viewBox="0 0 200 240">
         <path d="M24,228 C48,170 86,108 164,22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" />
         <g fill="none" stroke="currentColor" stroke-width="1.15">
@@ -1952,7 +2165,7 @@
         <span class="brand-seal" aria-hidden="true">
           <picture>
             <source srcset="assets/librismed-rose-seal-original.webp" type="image/webp" />
-            <img src="assets/librismed-rose-seal-original.png" alt="" width="38" height="38" />
+            <img src="assets/librismed-rose-seal-original.png" alt="" width="48" height="48" />
           </picture>
         </span>
         <span class="wordmark">Libris<span>Med</span></span>
@@ -2012,8 +2225,8 @@
 
           <div class="hero-actions">
             <a class="btn btn-wax" href="#learn">
+              <svg class="btn-rose-icon" aria-hidden="true"><use href="#icon-rose" /></svg>
               <span>Explore what you can learn</span>
-              <span aria-hidden="true">&rarr;</span>
             </a>
             <a class="btn btn-outline-light" href="#offers">Explore our offers</a>
           </div>
@@ -2145,7 +2358,7 @@
         <div class="topics-footer reveal">
           <a class="btn btn-parchment" href="#offers">
             <span>Explore our offers</span>
-            <span aria-hidden="true">&rarr;</span>
+            <span class="btn-arrow btn-arrow--right" aria-hidden="true">&rarr;</span>
           </a>
         </div>
       </div>
@@ -2180,7 +2393,7 @@
           </div>
           <div class="spots-badge">
             <strong id="spotsHeadline">5 of 5 left</strong>
-            <span id="spotsSubtext">20% discounted pilot spots</span>
+            <span id="spotsSubtext">20% discount places remaining</span>
           </div>
         </div>
 
@@ -2197,15 +2410,17 @@
             <p class="offer-summary">
               An introductory educational resource covering key principles of scientific research communication.
             </p>
-            <h4 class="offer-subheading">Includes</h4>
-            <ul class="offer-list">
-              <li>Access to a pre-recorded educational video.</li>
-              <li>Estimated duration of approximately 60 minutes (final duration may vary).</li>
-              <li>Educational content covering PubMed, scientific abstract preparation and research presentation principles.</li>
-              <li>A PDF checklist.</li>
-            </ul>
+            <div class="offer-body">
+              <h4 class="offer-subheading">Includes</h4>
+              <ul class="offer-list">
+                <li>Access to a pre-recorded educational video.</li>
+                <li>Estimated duration of approximately 60 minutes (final duration may vary).</li>
+                <li>Educational content covering PubMed, scientific abstract preparation and research presentation principles.</li>
+                <li>A PDF checklist.</li>
+              </ul>
+            </div>
             <p class="offer-note">
-              Available separately. Does not count toward the individual-support pilot capacity or the introductory discount.
+              Available separately. Does not count towards the individual-support pilot capacity or the introductory discount.
             </p>
             <div class="offer-cta-wrap">
               <span class="btn btn-disabled" aria-disabled="true">Coming soon</span>
@@ -2214,81 +2429,88 @@
 
           <!-- OFFER B — FOCUSED RESEARCH COMMUNICATION GUIDANCE -->
           <article class="offer-card offer-card--alt reveal">
-            <div class="offer-letter">Offer B &middot; Individual support &middot; Pilot eligible</div>
+            <div class="offer-letter">Offer B &middot; Individual support &middot; Limited discount</div>
             <h3>Focused Research Communication Guidance</h3>
             <div class="offer-pricing" data-discount-offer="focused">
               <span class="offer-price-main" data-price-current>159.99 RON</span>
               <span class="offer-price-regular" data-price-regular>199.99 RON</span>
-              <span class="offer-price-caption" data-price-caption>Introductory price for the first 5 paid places (20% off 199.99 RON)</span>
+              <span class="offer-discount-badge" data-discount-badge>&minus;20% Discount</span>
+              <span class="offer-price-caption offer-price-caption--pilot" data-price-caption><strong>Introductory price for the first 5 paid places</strong> (20% off 199.99 RON)</span>
             </div>
             <p class="offer-summary">
               Focused individual support for one specific research communication objective.
             </p>
-            <h4 class="offer-subheading">Shared inclusions</h4>
-            <ul class="offer-list">
-              <li>Access to the pre-recorded educational video.</li>
-              <li>One individual session of approximately 60 minutes.</li>
-            </ul>
-            <h4 class="offer-subheading">Choose one pathway</h4>
-            <div class="pathway-grid">
-              <div class="pathway-box">
-                <div class="pathway-box-title">Abstract pathway</div>
-                <ul>
-                  <li>Review of one scientific abstract.</li>
-                  <li>Written feedback and suggestions for improvement.</li>
-                  <li>Individual guidance session focused on the abstract.</li>
-                </ul>
-              </div>
-              <div class="pathway-box">
-                <div class="pathway-box-title">Presentation pathway</div>
-                <ul>
-                  <li>Guidance on research presentation structure.</li>
-                  <li>Feedback on PowerPoint design.</li>
-                  <li>Individual guidance session focused on the presentation.</li>
-                </ul>
+            <div class="offer-body">
+              <h4 class="offer-subheading">Shared inclusions</h4>
+              <ul class="offer-list">
+                <li>Access to the pre-recorded educational video.</li>
+                <li>One individual session of approximately 60 minutes.</li>
+              </ul>
+              <h4 class="offer-subheading">Choose one pathway</h4>
+              <div class="pathway-grid">
+                <div class="pathway-box">
+                  <div class="pathway-box-title">Abstract pathway</div>
+                  <ul>
+                    <li>Review of one scientific abstract.</li>
+                    <li>Written feedback and suggestions for improvement.</li>
+                    <li>Individual guidance session focused on the abstract.</li>
+                  </ul>
+                </div>
+                <div class="pathway-box">
+                  <div class="pathway-box-title">Presentation pathway</div>
+                  <ul>
+                    <li>Guidance on research presentation structure.</li>
+                    <li>Feedback on PowerPoint design.</li>
+                    <li>Individual guidance session focused on the presentation.</li>
+                  </ul>
+                </div>
               </div>
             </div>
             <p class="offer-note">
-              <strong>The two pathways are alternatives.</strong> Students select either the Abstract pathway or the Presentation pathway; this package does not include both. Counts toward the combined 10-student individual-support pilot.
+              <strong>The two pathways are alternatives.</strong> Students select either the Abstract pathway or the Presentation pathway; this package does not include both. Counts towards the combined 10-student individual-support pilot.
             </p>
             <div class="offer-cta-wrap">
               <a class="btn btn-wax" href="https://docs.google.com/forms/d/e/1FAIpQLSexW8Q5Uk2E5I6_Q3GI2_wSiNNW-HjcmfWqsorsIftPcBrvSA/viewform?usp=dialog" target="_blank" rel="noopener noreferrer">
                 <span>Express interest</span>
-                <span aria-hidden="true">&#8599;</span>
+                <span class="btn-arrow btn-arrow--diag" aria-hidden="true">&#8599;</span>
               </a>
             </div>
           </article>
 
           <!-- OFFER C — COMPLETE CONGRESS PREPARATION (FEATURED OXBLOOD CARD) -->
           <article class="offer-card offer-card--featured brass-frame reveal">
-            <div class="offer-letter">Offer C &middot; Comprehensive support &middot; Pilot eligible</div>
+            <div class="offer-letter">Offer C &middot; Comprehensive support &middot; Limited discount</div>
             <h3>Complete Congress Preparation</h3>
             <div class="offer-pricing" data-discount-offer="complete">
               <span class="offer-price-main" data-price-current>279.99 RON</span>
               <span class="offer-price-regular" data-price-regular>349.99 RON</span>
-              <span class="offer-price-caption" data-price-caption>Introductory price for the first 5 paid places (20% off 349.99 RON)</span>
+              <span class="offer-discount-badge" data-discount-badge>&minus;20% Discount</span>
+              <span class="offer-price-caption offer-price-caption--pilot" data-price-caption><strong>Introductory price for the first 5 paid places</strong> (20% off 349.99 RON)</span>
             </div>
             <p class="offer-summary">
               More comprehensive support for students preparing to communicate their research in a congress setting.
             </p>
-            <h4 class="offer-subheading">Includes</h4>
-            <ul class="offer-list">
-              <li>Access to the pre-recorded educational video.</li>
-              <li>Scientific abstract review and guidance.</li>
-              <li>Research presentation structure guidance and PowerPoint feedback.</li>
-              <li><strong>A first individual session of 60 minutes.</strong></li>
-              <li>A second individual session if considered necessary by the founders based on progress and remaining needs, or if requested by the student.</li>
-              <li>Further mentoring through messages until the relevant congress-related work is completed, including abstract submission and, where applicable, the research presentation.</li>
-              <li>Guidance relating to SCOPE (Standing Committee on Professional Exchange) and SCORE (Standing Committee on Research Exchange), including relevant opportunities and conferences.</li>
-              <li>Guidance relating to the George Emil Palade Scholarship, including a talk.</li>
-            </ul>
+            <div class="offer-body">
+              <h4 class="offer-subheading">Includes</h4>
+              <ul class="offer-list">
+                <li>Access to the pre-recorded educational video.</li>
+                <li>Scientific abstract review and guidance.</li>
+                <li>Research presentation structure guidance and PowerPoint feedback.</li>
+                <li><strong>A first individual session of 60 minutes.</strong></li>
+                <li>A second individual session if considered necessary by the founders based on progress and remaining needs, or if requested by the student.</li>
+                <li>Further mentoring through messages until the relevant congress-related work is completed, including abstract submission and, where applicable, the research presentation.</li>
+                <li>Guidance relating to SCOPE (Standing Committee on Professional Exchange) and SCORE (Standing Committee on Research Exchange), including relevant opportunities and conferences.</li>
+                <li>Guidance relating to the George Emil Palade Scholarship, including a talk.</li>
+              </ul>
+            </div>
             <p class="offer-note">
-              SCOPE, SCORE and scholarship guidance and talks are included within the individual sessions, not as additional sessions. Message-based mentoring supports progress on relevant work and does not imply unlimited or immediate responses. Counts toward the combined 10-student individual-support pilot.
+              SCOPE, SCORE and scholarship guidance and talks are included within the individual sessions, not as additional sessions. Message-based mentoring supports progress on relevant work and does not imply unlimited or immediate responses. Counts towards the combined 10-student individual-support pilot.
             </p>
             <div class="offer-cta-wrap">
               <a class="btn btn-parchment" href="https://docs.google.com/forms/d/e/1FAIpQLSexW8Q5Uk2E5I6_Q3GI2_wSiNNW-HjcmfWqsorsIftPcBrvSA/viewform?usp=dialog" target="_blank" rel="noopener noreferrer">
+                <svg class="btn-rose-icon" aria-hidden="true"><use href="#icon-rose" /></svg>
                 <span>Express interest</span>
-                <span aria-hidden="true">&#8599;</span>
+                <span class="btn-arrow btn-arrow--diag" aria-hidden="true">&#8599;</span>
               </a>
             </div>
           </article>
@@ -2304,19 +2526,21 @@
             <p class="offer-summary">
               Written feedback on one existing scientific abstract.
             </p>
-            <h4 class="offer-subheading">Includes</h4>
-            <ul class="offer-list">
-              <li>Review of one existing scientific abstract by one of the co-founders.</li>
-              <li>Notes and suggestions for improvement.</li>
-              <li>Feedback delivered as soon as reasonably possible.</li>
-            </ul>
+            <div class="offer-body">
+              <h4 class="offer-subheading">Includes</h4>
+              <ul class="offer-list">
+                <li>Review of one existing scientific abstract by one of the co-founders.</li>
+                <li>Notes and suggestions for improvement.</li>
+                <li>Feedback delivered as soon as reasonably possible.</li>
+              </ul>
+            </div>
             <p class="offer-note">
               The abstract should follow the length and formatting requirements of the relevant congress. This standalone written-review service does not include the webinar or an individual guidance session, and is excluded from the individual-support pilot and introductory discount.
             </p>
             <div class="offer-cta-wrap">
               <a class="btn btn-outline" href="https://docs.google.com/forms/d/e/1FAIpQLSexW8Q5Uk2E5I6_Q3GI2_wSiNNW-HjcmfWqsorsIftPcBrvSA/viewform?usp=dialog" target="_blank" rel="noopener noreferrer">
                 <span>Express interest</span>
-                <span aria-hidden="true">&#8599;</span>
+                <span class="btn-arrow btn-arrow--diag" aria-hidden="true">&#8599;</span>
               </a>
             </div>
           </article>
@@ -2331,7 +2555,7 @@
             </div>
             <a class="btn btn-wax" href="https://docs.google.com/forms/d/e/1FAIpQLSexW8Q5Uk2E5I6_Q3GI2_wSiNNW-HjcmfWqsorsIftPcBrvSA/viewform?usp=dialog" target="_blank" rel="noopener noreferrer">
               <span>Express interest</span>
-              <span aria-hidden="true">&#8599;</span>
+              <span class="btn-arrow btn-arrow--diag" aria-hidden="true">&#8599;</span>
             </a>
           </div>
 
@@ -2519,7 +2743,7 @@
             <div class="founders-seal-wrap">
               <picture>
                 <source srcset="assets/librismed-rose-seal-original.webp" type="image/webp" />
-                <img src="assets/librismed-rose-seal-original.png" alt="Original LibrisMed embossed rose wax seal" width="88" height="88" />
+                <img src="assets/librismed-rose-seal-original.png" alt="Original LibrisMed embossed rose wax seal" width="104" height="104" />
               </picture>
             </div>
             <div class="founders-crest-title">Peer-to-Peer Initiative</div>
@@ -2586,7 +2810,7 @@
                 Sixth-year medical student drawn to neurosurgery, with a love for travel and photography.
               </p>
               <p>
-                One of my favorite parts of research is where it can take you. Much like traveling to places such as Florence, international congresses bring the chance to explore new cities, meet colleagues from different cultures, and experience medicine beyond the classroom.
+                One of my favourite parts of research is where it can take you. Much like travelling to places such as Florence, international congresses bring the chance to explore new cities, meet colleagues from different cultures, and experience medicine beyond the classroom.
               </p>
               <p>
                 Alongside helping build the LibrisMed website, I bring an eye for visual aesthetics and presentation design, making sure your work looks as thoughtful as the science behind it.
@@ -2600,12 +2824,12 @@
     </section>
 
     <!-- =======================================================================
-         SECTION 09 — FREQUENTLY ASKED QUESTIONS (AGED PARCHMENT)
+         SECTION 08 — FREQUENTLY ASKED QUESTIONS (AGED PARCHMENT)
          ======================================================================= -->
     <section id="faq" class="section surface-parchment" style="border-top:1px solid rgba(184,150,82,0.4);">
       <div class="container">
         <div class="section-head reveal">
-          <div class="eyebrow">09 &middot; Frequently asked questions</div>
+          <div class="eyebrow">08 &middot; Frequently asked questions</div>
           <h2>Questions, answered.</h2>
         </div>
 
@@ -2680,7 +2904,7 @@
             </button>
             <div class="faq-panel" id="faq-a7" role="region" aria-labelledby="faq-q7" hidden>
               <p>The pilot has a maximum capacity of 10 students combined across Focused Research Communication Guidance and Complete Congress Preparation, allocated on a first-come, first-served basis through the expression-of-interest form.</p>
-              <p>The Scientific Research Webinar and Standalone Abstract Review are separate and do not count toward this capacity.</p>
+              <p>The Scientific Research Webinar and Standalone Abstract Review are separate and do not count towards this capacity.</p>
             </div>
           </div>
 
@@ -2751,12 +2975,12 @@
     </div>
 
     <!-- =======================================================================
-         SECTION 10 — CONTACT (DEEP FOREST VELVET)
+         SECTION 09 — CONTACT (DEEP FOREST VELVET)
          ======================================================================= -->
     <section id="contact" class="section surface-forest ambient-section">
       <div class="container contact-grid">
         <div class="contact-copy reveal">
-          <div class="eyebrow">10 &middot; Contact</div>
+          <div class="eyebrow">09 &middot; Contact</div>
           <h2>Have a question or want to express interest?</h2>
           <p>
             For questions about the educational offers or the expression-of-interest process, contact us directly.
@@ -2766,8 +2990,15 @@
         <div class="contact-panel brass-frame reveal">
           <span class="contact-panel-label">Direct channels</span>
           <div class="contact-actions">
-            <span class="btn" aria-disabled="true">Chat on WhatsApp</span>
-            <span class="btn" aria-disabled="true">Email us</span>
+            <!-- Replace # with your live WhatsApp link (e.g. https://wa.me/40XXXXXXXXX) -->
+            <a class="btn btn-outline-light" href="#" data-channel="whatsapp">
+              <svg class="btn-rose-icon" aria-hidden="true"><use href="#icon-rose" /></svg>
+              <span>Chat on WhatsApp</span>
+            </a>
+            <!-- Replace # with your live email link (e.g. mailto:contact@librismed.com) -->
+            <a class="btn btn-outline-light" href="#" data-channel="email">
+              <span>Email us</span>
+            </a>
           </div>
 
           <hr class="contact-divider" />
@@ -2776,8 +3007,8 @@
             Ready to express interest in an educational offer? Submit the expression-of-interest form and we will follow up directly.
           </p>
           <a class="btn btn-wax" href="https://docs.google.com/forms/d/e/1FAIpQLSexW8Q5Uk2E5I6_Q3GI2_wSiNNW-HjcmfWqsorsIftPcBrvSA/viewform?usp=dialog" target="_blank" rel="noopener noreferrer">
-            <span>Open Expression-of-Interest Form</span>
-            <span aria-hidden="true">&#8599;</span>
+            <svg class="btn-rose-icon" aria-hidden="true"><use href="#icon-rose" /></svg>
+            <span>Open Expression of Interest Form</span>
           </a>
         </div>
       </div>
@@ -2792,7 +3023,7 @@
   </main>
 
   <!-- =========================================================================
-       SECTION 11 — MATTE OBSIDIAN FOOTER
+       SITE FOOTER — MATTE OBSIDIAN
        ========================================================================= -->
   <footer class="site-footer">
     <div class="container">
@@ -2802,7 +3033,7 @@
             <span class="footer-seal" aria-hidden="true">
               <picture>
                 <source srcset="assets/librismed-rose-seal-original.webp" type="image/webp" />
-                <img src="assets/librismed-rose-seal-original.png" alt="" width="48" height="48" />
+                <img src="assets/librismed-rose-seal-original.png" alt="" width="72" height="72" />
               </picture>
             </span>
             <a class="wordmark" href="#top" style="text-decoration:none;">Libris<span>Med</span></a>
@@ -2858,8 +3089,8 @@
         if (remaining > 0) {
           spotsHeadline.textContent = `${remaining} of ${DISCOUNT_SPOTS_TOTAL} left`;
           spotsSubtext.textContent = remaining === 1
-            ? '20% discounted pilot spot remaining'
-            : '20% discounted pilot spots remaining';
+            ? '20% discount place remaining'
+            : '20% discount places remaining';
           return;
         }
 
@@ -2876,10 +3107,15 @@
           if (!el) return;
           const mainEl = el.querySelector('[data-price-current]');
           const regEl = el.querySelector('[data-price-regular]');
+          const badgeEl = el.querySelector('[data-discount-badge]');
           const capEl = el.querySelector('[data-price-caption]');
           if (mainEl) mainEl.textContent = regular;
           if (regEl) regEl.style.display = 'none';
-          if (capEl) capEl.textContent = 'Regular pilot price (introductory discount places filled)';
+          if (badgeEl) badgeEl.style.display = 'none';
+          if (capEl) {
+            capEl.classList.remove('offer-price-caption--pilot');
+            capEl.textContent = 'Regular price (introductory discount places filled)';
+          }
         });
       }
       syncDiscountSpots();
@@ -3068,6 +3304,23 @@
       } else {
         document.querySelectorAll('.reveal, .draw-line').forEach(el => el.classList.add('is-visible'));
       }
+
+      /* -----------------------------------------------------------------------
+         6. DIRECT CONTACT CHANNELS (WhatsApp & Email)
+         Replace href="#" in the Contact section HTML with your live links:
+         e.g. https://wa.me/40XXXXXXXXX or mailto:contact@librismed.com
+         While href is still "#", clicks won't jump to the top of the page.
+         Once an https:// link is pasted in, external tab attrs apply automatically.
+         ----------------------------------------------------------------------- */
+      document.querySelectorAll('.contact-actions a[data-channel]').forEach(link => {
+        const href = (link.getAttribute('href') || '').trim();
+        if (!href || href === '#') {
+          link.addEventListener('click', e => e.preventDefault());
+        } else if (/^https?:/i.test(href)) {
+          link.setAttribute('target', '_blank');
+          link.setAttribute('rel', 'noopener noreferrer');
+        }
+      });
 
       /* Founder portrait graceful monogram fallback */
       document.querySelectorAll('.founder-portrait-mat').forEach(mat => {
